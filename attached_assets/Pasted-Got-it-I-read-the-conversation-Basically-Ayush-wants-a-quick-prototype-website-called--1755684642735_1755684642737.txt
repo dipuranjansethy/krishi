@@ -1,0 +1,86 @@
+Got it 👍 I read the conversation. Basically **Ayush** wants a **quick prototype website** called **Krishi Mitra** (sounds like a farmer-friendly assistant), and Dipu will build it fast. Let me break down the requirements and what you should include:
+
+---
+
+## 🔑 Key Features from the chat
+
+1. **Vernacular Bot (Chatbot with Local Language Support)**
+
+   * A simple bot that answers queries in Hindi + other Indian languages (farmer-centric queries).
+   * Can use GPT-based backend or even a placeholder chatbot for demo.
+
+2. **Live Dashboard for Mandi Prices**
+
+   * Real-time prices of crops in different mandis.
+   * Maybe show a table with commodity, mandi, and current price.
+
+3. **Climate Analysis**
+
+   * Weather updates & forecasts for farmers.
+   * Could integrate an API like OpenWeather.
+
+4. **Soil Analysis**
+
+   * A section: “Analyze Your Soil.”
+   * Farmers can book a soil test (form submission).
+
+5. **Book a Test**
+
+   * Call-to-action form (Name, Phone, Location, Crop type, etc.).
+
+6. **Insurance Section**
+
+   * Information + link to agricultural insurance schemes.
+
+---
+
+## 🚀 Extra Features you can add (to impress):
+
+* **Schemes & Subsidies**: Info about govt schemes for farmers.
+* **Community Forum**: Farmers can ask/share experiences.
+* **Learning Hub**: Videos/Articles about farming best practices.
+* **Multi-Language Support Toggle** (Hindi, English, Assamese, etc.).
+
+---
+
+## 🖥️ Suggested Website Structure
+
+### 🌾 Home Page
+
+* Header: Logo + Nav (Home | Mandi Prices | Climate | Soil Test | Insurance | Bot)
+* Hero Section: "Krishi Mitra – Your Smart Farming Assistant" + CTA buttons.
+* Quick Links: Chat with Bot | View Mandi Prices | Book Soil Test
+
+### 📊 Mandi Price Dashboard
+
+* Live table + search by crop/location.
+
+### 🌦️ Climate Analysis
+
+* Current weather & forecast.
+
+### 🧪 Soil Analysis
+
+* Info + Book Soil Test Form.
+
+### 🛡 Insurance
+
+* Info about crop insurance schemes.
+
+### 🤖 Chatbot
+
+* Sticky chatbot widget (vernacular supported).
+
+### 📞 Contact / Support
+
+---
+
+⚡ Since you need this in **30 mins**, best is:
+
+* Use **React + Tailwind** or **Next.js** for quick frontend.
+* Use free APIs (Weather API, dummy mandi price JSON).
+* Put a **chatbot placeholder** (iframe like Dialogflow, or simple QnA bot).
+
+---
+
+👉 Would you like me to **make you a React (Next.js + Tailwind) starter code** for this website with all sections ready (bot placeholder, mandi dashboard, forms, etc.) so you can just deploy?
