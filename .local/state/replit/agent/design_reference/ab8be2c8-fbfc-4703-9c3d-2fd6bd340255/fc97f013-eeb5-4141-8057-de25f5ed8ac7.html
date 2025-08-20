@@ -1,0 +1,1198 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Mitra - Your Smart Farming Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#059669',
+                        'primary-dark': '#047857',
+                        'secondary': '#92400e',
+                        'accent': '#ea580c',
+                        'bg-warm': '#fefefe',
+                        'bg-light-green': '#f0fdf4'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/heroicons@2.0.16/24/outline/index.js" type="module"></script>
+</head>
+<body class="bg-bg-warm font-sans">
+    
+    <!-- @COMPONENT: Header -->
+    <header class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Krishi Mitra</h1>
+                        <p class="text-xs text-gray-600">कृषि मित्र</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-primary font-medium">Home</a>
+                    <a href="#mandi" class="text-gray-700 hover:text-primary transition-colors">Mandi Prices</a>
+                    <a href="#weather" class="text-gray-700 hover:text-primary transition-colors">Weather</a>
+                    <a href="#soil" class="text-gray-700 hover:text-primary transition-colors">Soil Test</a>
+                    <a href="#insurance" class="text-gray-700 hover:text-primary transition-colors">Insurance</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition-colors">Contact</a>
+                </div>
+
+                <!-- Language Toggle -->
+                <div class="flex items-center space-x-4">
+                    <!-- @STATE: currentLanguage:string = 'en' -->
+                    <button data-event="click:toggleLanguage" class="flex items-center space-x-2 px-3 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors">
+                        <span class="text-sm font-medium">EN</span>
+                        <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Mobile menu button -->
+                    <button class="lg:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: Hero Section -->
+    <section id="home" class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-20 lg:py-32">
+        <!-- Agricultural background pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><g fill="white" fill-opacity="0.1"><path d="M20 20l-8-8v16l8-8zm8-8v16l8-8-8-8z"/></g></svg>'); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl lg:text-6xl font-bold leading-tight mb-6">
+                        Your Smart <span class="text-green-200">Farming</span> Assistant
+                    </h1>
+                    <p class="text-xl lg:text-2xl mb-8 text-green-100">
+                        Get real-time mandi prices, weather updates, soil analysis, and expert farming advice in your local language.
+                    </p>
+                    <p class="text-lg mb-8 text-green-200 font-medium">
+                        वास्तविक समय में मंडी भाव, मौसम की जानकारी और कृषि सलाह प्राप्त करें
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button data-event="click:openChatbot" class="bg-accent hover:bg-orange-600 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all transform hover:scale-105 shadow-lg">
+                            Chat with AI Assistant
+                        </button>
+                        <button data-event="click:scrollToMandi" class="bg-white/10 backdrop-blur hover:bg-white/20 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all border border-white/30">
+                            View Mandi Prices
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:block">
+                    <!-- Farmer with crops illustration -->
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-8 border border-white/20">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-green-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold">Live Prices</h3>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-blue-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold">Weather</h3>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-amber-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold">Soil Test</h3>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-purple-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold">AI Assistant</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero Section -->
+
+    <!-- @COMPONENT: Quick Stats -->
+    <section class="py-12 bg-bg-light-green border-b border-green-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-primary" data-bind="stats.activeFarmers">10,000+</div>
+                    <p class="text-gray-600 mt-1">Active Farmers</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-primary" data-bind="stats.mandis">500+</div>
+                    <p class="text-gray-600 mt-1">Mandis Covered</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-primary" data-bind="stats.soilTests">25,000+</div>
+                    <p class="text-gray-600 mt-1">Soil Tests Done</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-primary" data-bind="stats.languages">5</div>
+                    <p class="text-gray-600 mt-1">Languages Supported</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Quick Stats -->
+
+    <!-- @COMPONENT: Mandi Prices Dashboard -->
+    <section id="mandi" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Live Mandi Prices</h2>
+                <p class="text-xl text-gray-600">Real-time crop prices from major mandis across India</p>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="bg-gray-50 rounded-xl p-6 mb-8">
+                <div class="grid md:grid-cols-4 gap-4">
+                    <!-- @STATE: searchTerm:string = '' -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Search Crop</label>
+                        <input type="text" data-bind="searchTerm" placeholder="e.g., Wheat, Rice, Cotton" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                    </div>
+                    <!-- @STATE: selectedState:string = '' -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">State</label>
+                        <select data-bind="selectedState" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                            <option value="">All States</option>
+                            <option value="punjab">Punjab</option>
+                            <option value="haryana">Haryana</option>
+                            <option value="uttar-pradesh">Uttar Pradesh</option>
+                            <option value="maharashtra">Maharashtra</option>
+                        </select>
+                    </div>
+                    <!-- @STATE: selectedMandi:string = '' -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Mandi</label>
+                        <select data-bind="selectedMandi" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                            <option value="">All Mandis</option>
+                            <option value="ludhiana">Ludhiana</option>
+                            <option value="karnal">Karnal</option>
+                            <option value="meerut">Meerut</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button data-event="click:searchPrices" class="w-full bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                            Search Prices
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price Table -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-primary text-white">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-semibold">Crop</th>
+                                <th class="px-6 py-4 text-left font-semibold">Mandi</th>
+                                <th class="px-6 py-4 text-left font-semibold">State</th>
+                                <th class="px-6 py-4 text-right font-semibold">Price (₹/Quintal)</th>
+                                <th class="px-6 py-4 text-right font-semibold">Change</th>
+                                <th class="px-6 py-4 text-center font-semibold">Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <!-- @MAP: mandiPrices.map(price => ( -->
+                            <tr class="hover:bg-gray-50 transition-colors" data-mock="true">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
+                                            <span class="text-yellow-600 font-semibold text-sm">W</span>
+                                        </div>
+                                        <span class="font-medium text-gray-900" data-bind="price.cropName">Wheat</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700" data-bind="price.mandiName">Ludhiana</td>
+                                <td class="px-6 py-4 text-gray-700" data-bind="price.state">Punjab</td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="text-lg font-bold text-gray-900" data-bind="price.currentPrice">₹2,150</span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800" data-bind="price.change">
+                                        ↑ ₹50
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm text-gray-600" data-bind="price.lastUpdated">2 mins ago</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors" data-mock="true">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                            <span class="text-green-600 font-semibold text-sm">R</span>
+                                        </div>
+                                        <span class="font-medium text-gray-900">Rice (Basmati)</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">Karnal</td>
+                                <td class="px-6 py-4 text-gray-700">Haryana</td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="text-lg font-bold text-gray-900">₹3,200</span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800">
+                                        ↓ ₹25
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm text-gray-600">5 mins ago</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors" data-mock="true">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center border">
+                                            <span class="text-gray-600 font-semibold text-sm">C</span>
+                                        </div>
+                                        <span class="font-medium text-gray-900">Cotton</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-700">Sirsa</td>
+                                <td class="px-6 py-4 text-gray-700">Haryana</td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="text-lg font-bold text-gray-900">₹7,800</span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                                        ↑ ₹100
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm text-gray-600">1 min ago</td>
+                            </tr>
+                            <!-- @END_MAP )) -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <button data-event="click:loadMorePrices" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-8 py-3 rounded-lg font-medium transition-colors">
+                    Load More Prices
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Mandi Prices Dashboard -->
+
+    <!-- @COMPONENT: Weather & Climate Analysis -->
+    <section id="weather" class="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Weather & Climate Analysis</h2>
+                <p class="text-xl text-gray-600">Make informed farming decisions with accurate weather forecasts</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Current Weather -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-2xl font-bold text-gray-900">Current Weather</h3>
+                            <!-- @STATE: selectedLocation:string = 'Ludhiana, Punjab' -->
+                            <div class="flex items-center space-x-2 text-gray-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span data-bind="selectedLocation">Ludhiana, Punjab</span>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="text-center">
+                                <!-- Weather icon placeholder -->
+                                <div class="w-32 h-32 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-16 h-16 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="text-5xl font-bold text-gray-900 mb-2" data-bind="weather.temperature" data-mock="true">28°C</div>
+                                <div class="text-xl text-gray-600" data-bind="weather.description" data-mock="true">Sunny</div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                                        </svg>
+                                        <span class="text-gray-700">Humidity</span>
+                                    </div>
+                                    <span class="font-semibold text-gray-900" data-bind="weather.humidity" data-mock="true">65%</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                                        </svg>
+                                        <span class="text-gray-700">Wind Speed</span>
+                                    </div>
+                                    <span class="font-semibold text-gray-900" data-bind="weather.windSpeed" data-mock="true">12 km/h</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="w-6 h-6 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                        </svg>
+                                        <span class="text-gray-700">UV Index</span>
+                                    </div>
+                                    <span class="font-semibold text-gray-900" data-bind="weather.uvIndex" data-mock="true">6 (High)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Farming Recommendations -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Today's Recommendations</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Good for irrigation</p>
+                                    <p class="text-sm text-gray-600">Low humidity, ideal for watering crops</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-yellow-500 rounded-full mt-2"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">UV protection needed</p>
+                                    <p class="text-sm text-gray-600">High UV index, protect sensitive crops</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Good harvesting weather</p>
+                                    <p class="text-sm text-gray-600">Clear skies expected for 3 days</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Weekly Rainfall</h3>
+                        <div class="space-y-3">
+                            <!-- @MAP: weeklyRainfall.map(day => ( -->
+                            <div class="flex items-center justify-between" data-mock="true">
+                                <span class="text-sm text-gray-600">Mon</span>
+                                <div class="flex-1 mx-4 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full" style="width: 20%"></div>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900">2mm</span>
+                            </div>
+                            <div class="flex items-center justify-between" data-mock="true">
+                                <span class="text-sm text-gray-600">Tue</span>
+                                <div class="flex-1 mx-4 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full" style="width: 0%"></div>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900">0mm</span>
+                            </div>
+                            <div class="flex items-center justify-between" data-mock="true">
+                                <span class="text-sm text-gray-600">Wed</span>
+                                <div class="flex-1 mx-4 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full" style="width: 60%"></div>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900">8mm</span>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7-Day Forecast -->
+            <div class="mt-12">
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">7-Day Forecast</h3>
+                    <div class="grid grid-cols-2 lg:grid-cols-7 gap-4">
+                        <!-- @MAP: weeklyForecast.map(day => ( -->
+                        <div class="text-center p-4 rounded-xl hover:bg-gray-50 transition-colors" data-mock="true">
+                            <div class="text-sm font-medium text-gray-600 mb-2">Today</div>
+                            <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="text-lg font-bold text-gray-900">28°</div>
+                            <div class="text-sm text-gray-600">22°</div>
+                        </div>
+                        <div class="text-center p-4 rounded-xl hover:bg-gray-50 transition-colors" data-mock="true">
+                            <div class="text-sm font-medium text-gray-600 mb-2">Thu</div>
+                            <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                                </svg>
+                            </div>
+                            <div class="text-lg font-bold text-gray-900">26°</div>
+                            <div class="text-sm text-gray-600">20°</div>
+                        </div>
+                        <!-- More forecast days would be mapped here -->
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Weather & Climate Analysis -->
+
+    <!-- @COMPONENT: Soil Analysis Section -->
+    <section id="soil" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Soil Analysis & Testing</h2>
+                <p class="text-xl text-gray-600">Get detailed soil analysis to maximize your crop yield</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Soil Analysis Info -->
+                <div class="space-y-8">
+                    <div class="bg-gradient-to-br from-secondary/10 to-amber-50 rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Why Soil Testing Matters</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Nutrient Analysis</h4>
+                                    <p class="text-gray-600">Determine N-P-K levels and micronutrients in your soil</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">pH Testing</h4>
+                                    <p class="text-gray-600">Check soil acidity/alkalinity for optimal crop growth</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Custom Recommendations</h4>
+                                    <p class="text-gray-600">Get personalized fertilizer and crop suggestions</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Expert Consultation</h4>
+                                    <p class="text-gray-600">Talk to soil experts about your test results</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-2xl p-6 border border-blue-100">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">₹299</div>
+                            <div class="text-sm text-blue-700 font-medium">Complete Soil Analysis</div>
+                            <div class="text-xs text-blue-600 mt-1">Results in 48 hours</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soil Test Booking Form -->
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Book Your Soil Test</h3>
+                    
+                    <form class="space-y-6" data-event="submit:bookSoilTest">
+                        <!-- @STATE: bookingForm:object = {} -->
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                <input type="text" data-bind="bookingForm.name" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Enter your full name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" data-bind="bookingForm.phone" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="+91 XXXXX XXXXX">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Farm Location *</label>
+                            <input type="text" data-bind="bookingForm.location" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Village, District, State">
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Farm Size (Acres)</label>
+                                <input type="number" data-bind="bookingForm.farmSize" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="e.g., 5">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Current Crop</label>
+                                <select data-bind="bookingForm.currentCrop" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                                    <option value="">Select Current Crop</option>
+                                    <option value="wheat">Wheat</option>
+                                    <option value="rice">Rice</option>
+                                    <option value="cotton">Cotton</option>
+                                    <option value="sugarcane">Sugarcane</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Collection Date</label>
+                            <input type="date" data-bind="bookingForm.collectionDate" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Additional Information</label>
+                            <textarea data-bind="bookingForm.additionalInfo" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Any specific concerns about your soil?"></textarea>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <input type="checkbox" data-bind="bookingForm.agreeTerms" required class="mt-1 h-4 w-4 text-primary border-gray-300 rounded focus:ring-primary">
+                            <label class="text-sm text-gray-700">
+                                I agree to the <a href="#" class="text-primary hover:underline">Terms & Conditions</a> and understand that a technician will visit my farm to collect soil samples.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white py-4 px-6 rounded-xl font-semibold text-lg transition-colors shadow-lg hover:shadow-xl transform hover:scale-105">
+                            Book Soil Test - ₹299
+                        </button>
+                    </form>
+
+                    <div class="mt-6 p-4 bg-green-50 rounded-xl border border-green-200">
+                        <div class="flex items-center space-x-2 text-green-800">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="font-medium">Free technician visit included</span>
+                        </div>
+                        <p class="text-sm text-green-700 mt-1">Our expert will collect samples from your farm at no extra cost</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Soil Analysis Section -->
+
+    <!-- @COMPONENT: Insurance Information -->
+    <section id="insurance" class="py-16 bg-gradient-to-br from-indigo-50 to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Crop Insurance & Protection</h2>
+                <p class="text-xl text-gray-600">Protect your harvest with comprehensive insurance coverage</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- PMFBY Scheme -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">PM Fasal Bima Yojana</h3>
+                    <p class="text-gray-600 mb-6">Government-backed crop insurance with subsidized premiums covering natural disasters, pests, and diseases.</p>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-700">Up to 90% subsidy on premium</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-700">Covers all major crops</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-700">Quick claim settlement</span>
+                        </li>
+                    </ul>
+
+                    <button data-event="click:applyPMFBY" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 px-6 rounded-xl font-semibold transition-colors">
+                        Apply for PMFBY
+                    </button>
+                </div>
+
+                <!-- Weather Insurance -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Weather-Based Insurance</h3>
+                    <p class="text-gray-600 mb-6">Protection against adverse weather conditions based on weather parameters like rainfall, temperature, and humidity.</p>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-700">Automatic claim triggers</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-700">No field visits required</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-700">Fast payouts</span>
+                        </li>
+                    </ul>
+
+                    <button data-event="click:applyWeatherInsurance" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-xl font-semibold transition-colors">
+                        Get Quote
+                    </button>
+                </div>
+
+                <!-- Livestock Insurance -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Livestock Insurance</h3>
+                    <p class="text-gray-600 mb-6">Comprehensive coverage for cattle, buffalo, goats, and poultry against diseases, accidents, and natural disasters.</p>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-700">Individual animal coverage</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-700">Disease & accident cover</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-700">Veterinary support</span>
+                        </li>
+                    </ul>
+
+                    <button data-event="click:applyLivestockInsurance" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-xl font-semibold transition-colors">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+
+            <!-- Insurance Calculator -->
+            <div class="mt-12 bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Insurance Premium Calculator</h3>
+                
+                <form class="max-w-2xl mx-auto" data-event="submit:calculatePremium">
+                    <!-- @STATE: premiumForm:object = {} -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Crop Type</label>
+                            <select data-bind="premiumForm.cropType" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option value="">Select Crop</option>
+                                <option value="wheat">Wheat</option>
+                                <option value="rice">Rice</option>
+                                <option value="cotton">Cotton</option>
+                                <option value="sugarcane">Sugarcane</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Area (Acres)</label>
+                            <input type="number" data-bind="premiumForm.area" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="e.g., 10">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Sum Insured (₹ per acre)</label>
+                            <input type="number" data-bind="premiumForm.sumInsured" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="e.g., 50000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">State</label>
+                            <select data-bind="premiumForm.state" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option value="">Select State</option>
+                                <option value="punjab">Punjab</option>
+                                <option value="haryana">Haryana</option>
+                                <option value="uttar-pradesh">Uttar Pradesh</option>
+                                <option value="maharashtra">Maharashtra</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full mt-8 bg-primary hover:bg-primary-dark text-white py-4 px-6 rounded-xl font-semibold text-lg transition-colors">
+                        Calculate Premium
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Insurance Information -->
+
+    <!-- @COMPONENT: Government Schemes -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Government Schemes & Subsidies</h2>
+                <p class="text-xl text-gray-600">Access various government initiatives for farmer welfare</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- @MAP: governmentSchemes.map(scheme => ( -->
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 border border-green-100 hover:shadow-lg transition-all" data-mock="true">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">PM-KISAN Scheme</h3>
+                    <p class="text-gray-600 mb-4">Direct income support of ₹6,000 per year to small and marginal farmers.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-primary font-medium">₹2,000 per installment</span>
+                        <button data-event="click:viewSchemeDetails" class="text-primary hover:text-primary-dark font-medium text-sm">Learn More →</button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-100 hover:shadow-lg transition-all" data-mock="true">
+                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">Kisan Credit Card</h3>
+                    <p class="text-gray-600 mb-4">Easy credit access for farming needs with subsidized interest rates.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-blue-600 font-medium">Up to ₹3 Lakh</span>
+                        <button class="text-blue-600 hover:text-blue-700 font-medium text-sm">Apply Now →</button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 border border-purple-100 hover:shadow-lg transition-all" data-mock="true">
+                    <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">Soil Health Card</h3>
+                    <p class="text-gray-600 mb-4">Free soil testing and nutrient recommendations for optimal crop yield.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-purple-600 font-medium">Free Testing</span>
+                        <button class="text-purple-600 hover:text-purple-700 font-medium text-sm">Get Card →</button>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+
+            <div class="text-center mt-12">
+                <button data-event="click:viewAllSchemes" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-8 py-3 rounded-xl font-medium transition-colors">
+                    View All Schemes
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Government Schemes -->
+
+    <!-- @COMPONENT: Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Get in Touch</h2>
+                <p class="text-xl text-gray-600">Need help? Our team is here to support you 24/7</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Phone Support</h4>
+                                    <p class="text-gray-600 mt-1">1800-XXX-XXXX (Toll Free)</p>
+                                    <p class="text-gray-600">Available 24/7</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Email Support</h4>
+                                    <p class="text-gray-600 mt-1">support@krishimitra.com</p>
+                                    <p class="text-gray-600">Response within 2 hours</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Office Address</h4>
+                                    <p class="text-gray-600 mt-1">
+                                        123 Agriculture House<br>
+                                        Sector 15, Chandigarh<br>
+                                        Pin: 160015
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-gray-200">
+                            <h4 class="font-semibold text-gray-900 mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                                    <span class="text-sm font-bold">f</span>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center text-white hover:bg-blue-500 transition-colors">
+                                    <span class="text-sm font-bold">t</span>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white hover:bg-red-700 transition-colors">
+                                    <span class="text-sm font-bold">y</span>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white hover:bg-green-600 transition-colors">
+                                    <span class="text-sm font-bold">w</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h3>
+                    
+                    <form class="space-y-6" data-event="submit:sendContactMessage">
+                        <!-- @STATE: contactForm:object = {} -->
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                <input type="text" data-bind="contactForm.name" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Enter your name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" data-bind="contactForm.phone" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="+91 XXXXX XXXXX">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" data-bind="contactForm.email" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="your.email@example.com">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Subject *</label>
+                            <select data-bind="contactForm.subject" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option value="">Select a subject</option>
+                                <option value="mandi-prices">Mandi Price Inquiry</option>
+                                <option value="soil-testing">Soil Testing</option>
+                                <option value="insurance">Insurance Support</option>
+                                <option value="weather">Weather Information</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+                            <textarea data-bind="contactForm.message" rows="5" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Please describe how we can help you..."></textarea>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <input type="checkbox" data-bind="contactForm.agreePrivacy" required class="mt-1 h-4 w-4 text-primary border-gray-300 rounded focus:ring-primary">
+                            <label class="text-sm text-gray-700">
+                                I agree to the <a href="#" class="text-primary hover:underline">Privacy Policy</a> and consent to being contacted by Krishi Mitra team.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white py-4 px-6 rounded-xl font-semibold text-lg transition-colors shadow-lg hover:shadow-xl transform hover:scale-105">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Contact Section -->
+
+    <!-- @COMPONENT: Floating Chatbot -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <!-- @STATE: chatbotOpen:boolean = false -->
+        <div id="chatbot-container" class="hidden">
+            <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-80 h-96 flex flex-col">
+                <!-- Chat Header -->
+                <div class="bg-primary text-white p-4 rounded-t-2xl flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-4l-4 4v-4z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Krishi Assistant</h4>
+                            <p class="text-xs text-green-200">कृषि सहायक</p>
+                        </div>
+                    </div>
+                    <button data-event="click:closeChatbot" class="text-white/80 hover:text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="flex-1 p-4 overflow-y-auto space-y-4">
+                    <!-- @FUNCTIONALITY: This chatbot should implement AI responses for farming queries in Hindi and English -->
+                    <div class="flex items-start space-x-2" data-mock="true">
+                        <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="text-white text-xs">🤖</span>
+                        </div>
+                        <div class="bg-gray-100 rounded-lg p-3 max-w-xs">
+                            <p class="text-sm">नमस्ते! मैं आपका कृषि सहायक हूं। आप मुझसे मंडी भाव, मौसम और खेती की सलाह के बारे में पूछ सकते हैं।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="p-4 border-t border-gray-200">
+                    <div class="flex space-x-2">
+                        <!-- @STATE: chatInput:string = '' -->
+                        <input type="text" data-bind="chatInput" placeholder="अपना सवाल टाइप करें..." class="flex-1 px-3 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary text-sm">
+                        <button data-event="click:sendChatMessage" class="bg-primary hover:bg-primary-dark text-white p-2 rounded-lg">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Toggle Button -->
+        <button id="chatbot-toggle" data-event="click:toggleChatbot" class="bg-primary hover:bg-primary-dark text-white w-16 h-16 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:scale-110 flex items-center justify-center">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-4l-4 4v-4z"></path>
+            </svg>
+        </button>
+    </div>
+    <!-- @END_COMPONENT: Floating Chatbot -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">Krishi Mitra</h3>
+                            <p class="text-gray-400">कृषि मित्र</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6 max-w-md">
+                        Empowering farmers across India with technology-driven solutions for better farming decisions, market access, and financial security.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.097.118.112.222.083.343-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#mandi" class="text-gray-300 hover:text-white transition-colors">Mandi Prices</a></li>
+                        <li><a href="#weather" class="text-gray-300 hover:text-white transition-colors">Weather Forecast</a></li>
+                        <li><a href="#soil" class="text-gray-300 hover:text-white transition-colors">Soil Testing</a></li>
+                        <li><a href="#insurance" class="text-gray-300 hover:text-white transition-colors">Crop Insurance</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Government Schemes</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-white transition-colors">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Support</h4>
+                    <ul class="space-y-3">
+                        <li class="text-gray-300">
+                            <span class="block font-medium">Helpline</span>
+                            <span class="text-sm">1800-XXX-XXXX</span>
+                        </li>
+                        <li class="text-gray-300">
+                            <span class="block font-medium">Email</span>
+                            <span class="text-sm">support@krishimitra.com</span>
+                        </li>
+                        <li class="text-gray-300">
+                            <span class="block font-medium">Office Hours</span>
+                            <span class="text-sm">24/7 Available</span>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-300 hover:text-white transition-colors text-sm">Privacy Policy</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-300 hover:text-white transition-colors text-sm">Terms of Service</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 mt-12">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Krishi Mitra. All rights reserved. Made with ❤️ for Indian farmers.
+                    </p>
+                    <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                        <span class="text-gray-400 text-sm">Available in:</span>
+                        <div class="flex space-x-2">
+                            <span class="bg-gray-800 px-2 py-1 rounded text-xs">Hindi</span>
+                            <span class="bg-gray-800 px-2 py-1 rounded text-xs">English</span>
+                            <span class="bg-gray-800 px-2 py-1 rounded text-xs">Assamese</span>
+                            <span class="bg-gray-800 px-2 py-1 rounded text-xs">Punjabi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Chatbot toggle functionality
+            const chatbotContainer = document.getElementById('chatbot-container');
+            const chatbotToggle = document.getElementById('chatbot-toggle');
+            
+            // Simple chatbot toggle without state management
+            if (chatbotToggle) {
+                chatbotToggle.addEventListener('click', function() {
+                    if (chatbotContainer) {
+                        chatbotContainer.classList.toggle('hidden');
+                    }
+                });
+            }
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Form submission placeholders
+            document.querySelectorAll('form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // TODO: Implement actual form submission logic
+                    console.log('Form submitted:', new FormData(form));
+                    alert('Form submitted successfully! (This is a demo)');
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>

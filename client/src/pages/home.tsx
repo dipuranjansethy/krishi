@@ -51,7 +51,7 @@ export default function Home() {
                 <Link href="/mandi-prices">
                   <Button 
                     variant="outline" 
-                    className="btn-secondary text-lg px-8 py-4"
+                    className="btn-secondary text-lg px-8 py-4 text-black"
                     data-testid="button-view-mandi-prices"
                   >
                     View Mandi Prices
