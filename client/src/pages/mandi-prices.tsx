@@ -11,8 +11,8 @@ import type { MandiPrice } from "@shared/schema";
 
 export default function MandiPrices() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedState, setSelectedState] = useState("");
-  const [selectedMandi, setSelectedMandi] = useState("");
+  const [selectedState, setSelectedState] = useState("all");
+  const [selectedMandi, setSelectedMandi] = useState("all");
 
   const { data: prices, isLoading, refetch } = useQuery<MandiPrice[]>({
     queryKey: ["/api/mandi-prices", searchTerm, selectedState, selectedMandi],
@@ -20,8 +20,8 @@ export default function MandiPrices() {
       const [url, crop, state, mandi] = queryKey;
       const params = new URLSearchParams();
       if (crop) params.append("cropName", crop as string);
-      if (state) params.append("state", state as string);
-      if (mandi) params.append("mandiName", mandi as string);
+      if (state && state !== "all") params.append("state", state as string);
+      if (mandi && mandi !== "all") params.append("mandiName", mandi as string);
       
       const response = await fetch(`${url}?${params}`);
       if (!response.ok) throw new Error("Failed to fetch prices");
@@ -56,8 +56,8 @@ export default function MandiPrices() {
     const matchesSearch = !searchTerm || 
       price.cropName.toLowerCase().includes(searchTerm.toLowerCase()) ||
       price.mandiName.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesState = !selectedState || price.state.toLowerCase() === selectedState.toLowerCase();
-    const matchesMandi = !selectedMandi || price.mandiName.toLowerCase() === selectedMandi.toLowerCase();
+    const matchesState = !selectedState || selectedState === "all" || price.state.toLowerCase() === selectedState.toLowerCase();
+    const matchesMandi = !selectedMandi || selectedMandi === "all" || price.mandiName.toLowerCase() === selectedMandi.toLowerCase();
     
     return matchesSearch && matchesState && matchesMandi;
   });
@@ -105,7 +105,7 @@ export default function MandiPrices() {
                     <SelectValue placeholder="All States" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All States</SelectItem>
+                    <SelectItem value="all">All States</SelectItem>
                     <SelectItem value="Punjab">Punjab</SelectItem>
                     <SelectItem value="Haryana">Haryana</SelectItem>
                     <SelectItem value="Uttar Pradesh">Uttar Pradesh</SelectItem>
@@ -123,7 +123,7 @@ export default function MandiPrices() {
                     <SelectValue placeholder="All Mandis" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All Mandis</SelectItem>
+                    <SelectItem value="all">All Mandis</SelectItem>
                     <SelectItem value="Ludhiana">Ludhiana</SelectItem>
                     <SelectItem value="Karnal">Karnal</SelectItem>
                     <SelectItem value="Meerut">Meerut</SelectItem>
