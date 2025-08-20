@@ -1,0 +1,66 @@
+import { GoogleGenAI } from "@google/genai";
+
+const genAI = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
+
+export interface ChatResponse {
+  response: string;
+  language: string;
+}
+
+export class GeminiService {
+  async getChatResponse(message: string, language: string = "en"): Promise<ChatResponse> {
+    try {
+      const systemPrompt = language === "hi" ? 
+        "आप एक कृषि विशेषज्ञ हैं जो भारतीय किसानों की मदद करते हैं। मंडी भाव, मौसम, फसल की सलाह, और कृषि तकनीकों के बारे में सटीक जानकारी दें। हिंदी में जवाब दें।" :
+        "You are an agricultural expert helping Indian farmers. Provide accurate information about mandi prices, weather, crop advice, and farming techniques. Respond in simple, farmer-friendly language.";
+
+      const response = await genAI.models.generateContent({
+        model: "gemini-2.5-flash",
+        config: {
+          systemInstruction: systemPrompt,
+          maxOutputTokens: 500,
+          temperature: 0.7,
+        },
+        contents: message,
+      });
+
+      return {
+        response: response.text || "Sorry, I couldn't understand your question.",
+        language
+      };
+    } catch (error) {
+      console.error("Gemini AI error:", error);
+      
+      // Fallback responses
+      const fallbackResponses = {
+        hi: "मुझे खुशी होगी आपकी मदद करने में। कृपया अपना सवाल दोबारा पूछें या हमारे हेल्पलाइन 1800-XXX-XXXX पर कॉल करें।",
+        en: "I'd be happy to help you with your farming questions. Please try asking again or call our helpline 1800-XXX-XXXX."
+      };
+
+      return {
+        response: fallbackResponses[language as keyof typeof fallbackResponses] || fallbackResponses.en,
+        language
+      };
+    }
+  }
+
+  async analyzeSoilQuery(query: string): Promise<string> {
+    try {
+      const response = await genAI.models.generateContent({
+        model: "gemini-2.5-flash",
+        config: {
+          systemInstruction: "You are a soil analysis expert. Provide specific recommendations for soil health, fertilizers, and crop selection based on the farmer's query. Keep responses practical and actionable.",
+          maxOutputTokens: 300,
+        },
+        contents: query,
+      });
+
+      return response.text || "Please contact our soil experts for detailed analysis.";
+    } catch (error) {
+      console.error("Soil analysis error:", error);
+      return "For detailed soil analysis, please book our soil testing service or call our helpline.";
+    }
+  }
+}
+
+export const geminiService = new GeminiService();
